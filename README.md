@@ -120,4 +120,6 @@ A clean checkout was installed in a temporary audit directory on Windows using `
 - Vitest: 51 tests passed across 2 test files.
 - Next.js production build: passed; the application routes were generated successfully.
 
-The separate foundation-test suite and browser end-to-end suite were not included in this verification. Supabase-backed workflows were not tested against a live project, and no production database or credentials were used. The existing login preview above is a repository asset; this verification did not replace it with a newly captured browser screenshot.
+The separate foundation-test suite and browser end-to-end suite were not included in the main `npm run check` pipeline.
+- The separate `npm run test:foundation` command was also attempted, but currently fails because its configured file `tests/foundation.test.mjs` is absent. The Playwright end-to-end suite was not run.
+ Supabase-backed workflows were not tested against a live project, and no production database or credentials were used. The existing login preview above is a repository asset; this verification did not replace it with a newly captured browser screenshot.
