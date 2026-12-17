@@ -110,3 +110,14 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PRODUCT_SPEC.md](docs/PR
 ## Repository lineage
 
 This is the Next.js/Supabase MyQuiz implementation. It is separate from the older Flask/JSON MEC CEE applications and the Cloudflare Worker prototype. Do not transfer database data or migrations between those codebases without confirming their schemas and migration histories.
+
+## Runtime verification (18 December 2026)
+
+A clean checkout was installed in a temporary audit directory on Windows using `npm ci`. The repository's `npm run check` command completed successfully:
+
+- TypeScript type-check: passed.
+- ESLint: passed.
+- Vitest: 51 tests passed across 2 test files.
+- Next.js production build: passed; the application routes were generated successfully.
+
+The separate foundation-test suite and browser end-to-end suite were not included in this verification. Supabase-backed workflows were not tested against a live project, and no production database or credentials were used. The existing login preview above is a repository asset; this verification did not replace it with a newly captured browser screenshot.
